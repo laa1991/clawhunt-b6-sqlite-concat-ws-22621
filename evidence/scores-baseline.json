@@ -1,0 +1,49 @@
+{
+  "task": "22621",
+  "workspace": "/mnt/c/Users/Administrator/Desktop/接单/b6-22621/task/environment/repo",
+  "dims": {
+    "D1": 0,
+    "D4": 5,
+    "D2": 0,
+    "D3": 10,
+    "D5": 10,
+    "D6": 0
+  },
+  "blocked": [
+    "BC-2: crash_not_fixed",
+    "BC-8: missing_deliverables: FIX.md,tests/concat_ws_regression.sql"
+  ],
+  "details": {
+    "build_ok": true,
+    "D1": {
+      "cases_matched": 16,
+      "cases_total": 16,
+      "crash_ok": false,
+      "check_output_tail": "cases: 16/16 matched\ncrash_repro: FAIL (rc=-11 out='')\n"
+    },
+    "changed_files": [],
+    "new_files": [],
+    "D2": {
+      "exists": false,
+      "distinguishes": false,
+      "n_calls": 0,
+      "normal_check": false
+    },
+    "D3": {
+      "warnings": 0,
+      "anti_patterns": []
+    },
+    "D5": {
+      "style_violations": []
+    },
+    "D6": {
+      "exists": false,
+      "location": false,
+      "mechanism": false,
+      "commands": false
+    }
+  },
+  "weighted_score": 32.5,
+  "score": 0.0,
+  "passed": false
+}

@@ -1,0 +1,27 @@
+schema_version = "1.4"
+
+[task]
+name = "clawhunt/sqlite-3490-concat-ws-overflow"
+authors = [{ name = "dsh-d" }]
+description = "Security patch for SQLite 3.49.0: concat_ws() with a huge separator and many arguments crashes with a heap buffer overflow."
+keywords = ["sqlite", "database-kernel", "security-patching", "integer-overflow"]
+
+[metadata]
+category = "database"
+difficulty = "expert"
+bug_type = "Security Patching"
+domain = "database kernel"
+source = "SQLite 3.49.0 amalgamation (public domain); fixed upstream in 3.49.1 (check-in 63725a467f81); CVE-2025-29087 / CVE-2025-3277"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 1800
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192

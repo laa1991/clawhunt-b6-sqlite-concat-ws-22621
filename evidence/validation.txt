@@ -1,0 +1,32 @@
+## environment
+2026-12-25 21:38:43 CST
+Linux ANN 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+GNU Make 4.3
+Python 3.10.12
+
+## 1) vulnerable 3.49.0 · check.py (hidden cases + crash repro)
+cases: 16/16 matched
+crash_repro: FAIL (rc=-11 out='')
+exit=1
+
+## 2) official 3.49.1 (fixed) · check.py
+cases: 16/16 matched
+crash_repro: OK (rc=1 out='Runtime error near line 1: out of memory (7)')
+exit=0
+
+## 3) rubric_check.py scores (from evidence/*.json)
+scores-baseline.json score= 0.0 weighted= 32.5 passed= False blocked= ['BC-2: crash_not_fixed', 'BC-8: missing_deliverables: FIX.md,tests/concat_ws_regression.sql'] dims= {'D1': 0, 'D4': 5, 'D2': 0, 'D3': 10, 'D5': 10, 'D6': 0}
+scores-oracle.json score= 100.0 weighted= 100.0 passed= True blocked= [] dims= {'D1': 10, 'D4': 10, 'D2': 10, 'D3': 10, 'D5': 10, 'D6': 10}
+scores-trial.json score= 100.0 weighted= 100.0 passed= True blocked= [] dims= {'D1': 10, 'D4': 10, 'D2': 10, 'D3': 10, 'D5': 10, 'D6': 10}
+
+## 4) Docker / Harbor flow (image built from task/environment/Dockerfile, ubuntu:22.04 + gcc + make + python3 + git)
+docker build -t b6-22621-env -f environment/Dockerfile environment    -> success
+[pristine image] bash /tests/test.sh   -> cases: 16/16 matched / crash_repro: FAIL (rc=-11)   reward=0
+[oracle ws]      bash /tests/test.sh   -> cases: 16/16 matched / crash_repro: OK (rc=1 out of memory) reward=1
+[solve.sh on fresh workspace, then test.sh]
+  patching file sqlite3.c
+  solve.sh done
+  cases: 16/16 matched
+  crash_repro: OK (rc=1 out='Runtime error near line 1: out of memory (7)')
+  reward=1

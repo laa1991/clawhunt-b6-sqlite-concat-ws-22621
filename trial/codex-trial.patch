@@ -1,0 +1,13 @@
+diff --git a/sqlite3.c b/sqlite3.c
+index 8293fa9..3c30d8c 100644
+--- a/sqlite3.c
++++ b/sqlite3.c
+@@ -131067,7 +131067,7 @@ static void concatFuncCore(
+   for(i=0; i<argc; i++){
+     n += sqlite3_value_bytes(argv[i]);
+   }
+-  n += (argc-1)*nSep;
++  n += (argc-1)*(i64)nSep;
+   z = sqlite3_malloc64(n+1);
+   if( z==0 ){
+     sqlite3_result_error_nomem(context);

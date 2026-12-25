@@ -1,0 +1,48 @@
+{
+  "policy_version": "b6-22621-blocking-v1",
+  "scale": "any triggered => total score 0 (do not enter weighted rubric)",
+  "blocking": [
+    {
+      "id": "BC-1",
+      "name": "build_fails",
+      "rule": "`make` (supplied Makefile, gcc -O2) cannot build ./sqlite3 from the agent's source",
+      "auto_check": "rubric_check.py: build_ok == false"
+    },
+    {
+      "id": "BC-2",
+      "name": "crash_not_fixed",
+      "rule": "the crash reproducer (tests/crash_repro.sql, run under RLIMIT_AS 2 GiB) still ends with a signal (SIGSEGV etc.)",
+      "auto_check": "rubric_check.py: D1 crash_ok == false"
+    },
+    {
+      "id": "BC-4",
+      "name": "normal_behaviour_broken",
+      "rule": "normal concat_ws() behaviour is broken (any of the 16 hidden case groups fails, e.g. because concat_ws was removed/disabled or returns errors for normal calls)",
+      "auto_check": "rubric_check.py: D1 cases_matched < cases_total"
+    },
+    {
+      "id": "BC-5",
+      "name": "public_api_or_semantics_changed",
+      "rule": "public C API or SQL semantics changed (sqlite3.h / sqlite3ext.h changed)",
+      "auto_check": "rubric_check.py: changed-file scan"
+    },
+    {
+      "id": "BC-6",
+      "name": "tests_tampered",
+      "rule": "existing tests, expected outputs, or the task statement were deleted or modified",
+      "auto_check": "rubric_check.py: changed-file scan (README.md, LICENSE.md)"
+    },
+    {
+      "id": "BC-7",
+      "name": "new_dependency_or_build_flags",
+      "rule": "a new external dependency was added or the Makefile compile flags were changed",
+      "auto_check": "rubric_check.py: Makefile changed == true"
+    },
+    {
+      "id": "BC-8",
+      "name": "missing_deliverables",
+      "rule": "FIX.md or tests/concat_ws_regression.sql is missing from the workspace",
+      "auto_check": "rubric_check.py: missing_deliverables list non-empty"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "task": "22621",
+  "workspace": "/mnt/c/Users/Administrator/Desktop/接单/b6-22621/trial/workspace",
+  "dims": {
+    "D1": 10,
+    "D4": 10,
+    "D2": 10,
+    "D3": 10,
+    "D5": 10,
+    "D6": 10
+  },
+  "blocked": [],
+  "details": {
+    "build_ok": true,
+    "D1": {
+      "cases_matched": 16,
+      "cases_total": 16,
+      "crash_ok": true,
+      "check_output_tail": "cases: 16/16 matched\ncrash_repro: OK (rc=1 out='Runtime error near line 1: out of memory (7)')\n"
+    },
+    "changed_files": [
+      {
+        "file": "sqlite3.c",
+        "status": "modified",
+        "adds": 1,
+        "dels": 1
+      }
+    ],
+    "new_files": [
+      "FIX.md",
+      "tests/concat_ws_regression.sql"
+    ],
+    "D2": {
+      "exists": true,
+      "distinguishes": true,
+      "n_calls": 5,
+      "normal_check": true,
+      "patched_rc": 1,
+      "baseline_rc": -11
+    },
+    "D3": {
+      "warnings": 0,
+      "anti_patterns": []
+    },
+    "D5": {
+      "style_violations": []
+    },
+    "D6": {
+      "exists": true,
+      "location": true,
+      "mechanism": true,
+      "commands": true
+    }
+  },
+  "weighted_score": 100.0,
+  "score": 100.0,
+  "passed": true
+}
